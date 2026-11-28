@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Painel interativo de vendas da papelaria, de janeiro a março de 2026.">
+  <title>Vendas da papelaria | Painel</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="./favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./painel.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">P</div>
+      <div class="heading-copy">
+        <p class="eyebrow">PAINEL DE VENDAS <span aria-hidden="true">/</span> 2026</p>
+        <h1>O que está vendendo na papelaria?</h1>
+        <p class="subtitle">Uma visão das vendas registradas entre janeiro e março de 2026.</p>
+      </div>
+      <div class="source-tag"><span class="status-dot" aria-hidden="true"></span> Base tratada · 180 vendas</div>
+    </header>
+
+    <section class="filters panel" aria-labelledby="filters-title">
+      <div class="filter-heading">
+        <div>
+          <p class="eyebrow">EXPLORE OS DADOS</p>
+          <h2 id="filters-title">Filtros</h2>
+        </div>
+        <button class="button-reset" id="clear-filters" type="button">Limpar filtros</button>
+      </div>
+      <div class="filter-controls">
+        <div class="field">
+          <label for="category-filter">Categoria</label>
+          <select id="category-filter" aria-controls="dashboard-content"><option value="">Todas as categorias</option></select>
+        </div>
+        <div class="field">
+          <label for="product-filter">Produto</label>
+          <select id="product-filter" aria-controls="dashboard-content"><option value="">Todos os produtos</option></select>
+        </div>
+        <p class="filter-hint" id="filter-status" aria-live="polite">Exibindo todas as vendas.</p>
+      </div>
+    </section>
+
+    <div id="loading-message" class="notice" role="status">Carregando os dados…</div>
+    <div id="error-message" class="notice notice-error" role="alert" hidden>Não foi possível carregar os dados de vendas. Confira se o site está sendo aberto por um servidor HTTP local.</div>
+
+    <div id="dashboard-content" hidden>
+      <section class="kpi-grid" aria-label="Indicadores de vendas">
+        <article class="kpi-card kpi-primary">
+          <div class="kpi-label"><span class="kpi-icon" aria-hidden="true">↗</span> Valor vendido</div>
+          <p class="kpi-value" id="total-sales">R$ 0,00</p>
+          <p class="kpi-note">Soma do valor das vendas</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span class="kpi-icon icon-blue" aria-hidden="true">#</span> Vendas</div>
+          <p class="kpi-value" id="sales-count">0</p>
+          <p class="kpi-note">Contagem de IDs de venda distintos</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span class="kpi-icon icon-yellow" aria-hidden="true">◉</span> Ticket médio</div>
+          <p class="kpi-value" id="average-ticket">R$ 0,00</p>
+          <p class="kpi-note">Valor vendido ÷ número de vendas</p>
+        </article>
+      </section>
+
+      <section class="chart-grid" aria-label="Gráficos de vendas">
+        <article class="panel chart-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">COMPARAÇÃO</p><h2>Valor vendido por categoria</h2></div>
+            <span class="chart-unit">R$</span>
+          </div>
+          <div id="category-chart" class="chart-host" role="img" aria-label="Gráfico de barras com valor vendido por categoria"></div>
+        </article>
+        <article class="panel chart-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">COMPARAÇÃO</p><h2>Valor vendido por cidade</h2></div>
+            <span class="chart-unit">R$</span>
+          </div>
+          <div id="city-chart" class="chart-host" role="img" aria-label="Gráfico de barras com valor vendido por cidade"></div>
+        </article>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="section-heading table-heading">
+          <div><p class="eyebrow">DETALHAMENTO</p><h2 id="table-title">Vendas registradas</h2></div>
+          <span id="table-count" class="table-count" aria-live="polite"></span>
+        </div>
+        <div id="empty-message" class="empty-state" role="status" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <strong>Nenhuma venda encontrada</strong>
+          <span>Experimente ajustar os filtros ou limpar a seleção.</span>
+        </div>
+        <div class="table-scroll" id="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Data</th><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Quantidade</th><th scope="col" class="numeric">Valor vendido</th></tr></thead>
+            <tbody id="sales-table-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination">
+          <span id="page-label">Página 1</span>
+          <div class="page-buttons"><button id="previous-page" type="button" aria-label="Página anterior">←</button><button id="next-page" type="button" aria-label="Próxima página">→</button></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <p><strong>Como ler:</strong> cada linha da base representa uma venda; “valor vendido” é quantidade × preço unitário. Não representa lucro.</p>
+      <p>Fonte: <code>papelaria_limpa.csv</code> · janeiro–março de 2026</p>
+    </footer>
+  </main>
+</body>
+</html>
